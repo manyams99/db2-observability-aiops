@@ -1,0 +1,7 @@
+# Optional for a fresh Grafana instance. Do not apply to a live instance
+# with manually edited dashboards until you have exported/backed them up.
+services:
+  grafana:
+    volumes:
+      - ./monitoring/grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./dashboards:/var/lib/grafana/db2-dashboards:ro

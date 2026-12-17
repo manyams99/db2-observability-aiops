@@ -1,0 +1,11 @@
+apiVersion: 1
+providers:
+  - name: db2-aiops
+    orgId: 1
+    folder: Db2 AIOps
+    type: file
+    disableDeletion: true
+    allowUiUpdates: false
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana/db2-dashboards

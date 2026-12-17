@@ -1,0 +1,28 @@
+# Local credentials and environment
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local generated data and model artifacts
+models/
+reports/
+*.joblib
+*.pkl
+*.pickle
+*.log
+
+# Editor/system files and publication bundle
+.vscode/
+.DS_Store
+Thumbs.db
+github-publication-pack.zip

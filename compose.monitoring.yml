@@ -1,0 +1,47 @@
+services:
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    container_name: db2-prometheus
+    restart: "no"
+
+    ports:
+      - "127.0.0.1:9090:9090"
+
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=2d"
+
+    cpus: 0.5
+    mem_limit: 384m
+
+  grafana:
+    image: grafana/grafana:13.4.0
+    container_name: db2-grafana
+    restart: "no"
+
+    ports:
+      - "127.0.0.1:3000:3000"
+
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_ADMIN_PASSWORD}"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+
+    depends_on:
+      - prometheus
+
+    cpus: 0.5
+    mem_limit: 256m
+
+volumes:
+  prometheus_data:
+  grafana_data:

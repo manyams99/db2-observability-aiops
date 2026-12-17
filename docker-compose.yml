@@ -1,0 +1,22 @@
+services:
+  db2:
+    image: icr.io/db2_community/db2:12.1.5.0
+    container_name: db2-lab
+    hostname: db2-lab
+    privileged: true
+    restart: "no"
+
+    env_file:
+      - .env
+
+    ports:
+      - "127.0.0.1:50000:50000"
+
+    volumes:
+      - db2data:/database
+
+    cpus: 2.0
+    mem_limit: 3g
+
+volumes:
+  db2data:
